@@ -1,15 +1,18 @@
 #include "Game.hpp"
+#include "Config.hpp"
 
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Window/Event.hpp>
 #include <optional>
 
 Game::Game()
-    : window(sf::VideoMode({WINDOW_WIDTH,WINDOW_HEIGHT}),
+    : window(sf::VideoMode({config::WINDOW_WIDTH,config::WINDOW_HEIGHT}),
             "Pong",
             sf::Style::Titlebar | sf::Style::Close)
 
 {
-    window.setFramerateLimit(FRAME_RATE_LIMIT);
+    window.setFramerateLimit(config::FRAME_RATE_LIMIT);
 }
 
 void Game::run()
@@ -34,5 +37,52 @@ void Game::handleEvents(){
 
 void Game::render(){
     window.clear(sf::Color(15,23,42));
+    drawCourt();
     window.display();
+}
+
+void Game::drawCourt(){
+    const float centerX = config::WINDOW_WIDTH/2.f;
+
+    //cuadrilatero
+    sf::RectangleShape dash(
+        {config::CENTER_LINE_WIDTH, config::DASH_HEIGHT}
+    );
+    dash.setFillColor(sf::Color(100,116,139));
+
+    for(float y=0.f;y<config::WINDOW_HEIGHT;y+=config::DASH_HEIGHT + config::DASH_GAP)
+    {
+        dash.setPosition({centerX-config::CENTER_LINE_WIDTH/2.f,y});
+        window.draw(dash);
+    }
+
+    //rectangulo izquierdo
+    sf::RectangleShape leftPaddle(
+        {config::PADDLE_WIDTH,config::PADDLE_HEIGHT}
+    );
+    leftPaddle.setFillColor(sf::Color(56,189,248));
+    leftPaddle.setPosition({config::PADDLE_MARGIN,
+                            (config::WINDOW_HEIGHT-config::PADDLE_HEIGHT)/2.f});
+    window.draw(leftPaddle);
+
+    //rectangulo derecho
+    sf::RectangleShape rightPaddle(
+        {config::PADDLE_WIDTH,config::PADDLE_HEIGHT}
+    );
+    rightPaddle.setFillColor(sf::Color(251,113,133));
+    rightPaddle.setPosition(
+        {
+            config::WINDOW_WIDTH-config::PADDLE_MARGIN-config::PADDLE_WIDTH,
+            (config::WINDOW_HEIGHT-config::PADDLE_HEIGHT)/2.f
+        }
+    );
+    window.draw(rightPaddle);
+
+
+    //bola de juego
+    sf::CircleShape ball(config::BALL_RADIUS);
+    ball.setFillColor(sf::Color(241,245,249));
+    ball.setOrigin({config::BALL_RADIUS,config::BALL_RADIUS});
+    ball.setPosition({centerX,config::WINDOW_HEIGHT/2.f});
+    window.draw(ball);
 }

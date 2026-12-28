@@ -9,10 +9,6 @@ class Game{
     private:
         void handleEvents();
         void render();
-
-        static constexpr unsigned int WINDOW_WIDTH = 800;
-        static constexpr unsigned int WINDOW_HEIGHT = 600;
-        static constexpr unsigned int FRAME_RATE_LIMIT = 60;
-
+        void drawCourt();
         sf::RenderWindow window;
 };
