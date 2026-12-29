@@ -4,6 +4,8 @@
 #include <SFML/Graphics/CircleShape.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <algorithm>
 #include <optional>
 
 Game::Game()
@@ -18,7 +20,10 @@ Game::Game()
 void Game::run()
 {
     while(window.isOpen()){
+
         handleEvents();
+        const float dt = std::min(clock.restart().asSeconds(), config::MAX_DELTA_TIME);
+        pong.update(dt,readInput());
         render();
     }
 }
@@ -41,6 +46,18 @@ void Game::render(){
     window.display();
 }
 
+Input Game::readInput()const
+{
+    Input input;
+    input.leftUp = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W);
+    input.leftDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S);
+    input.rightUp = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up);
+    input.rightDown = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down);
+    return input;
+}
+
+
+
 void Game::drawCourt(){
     const float centerX = config::WINDOW_WIDTH/2.f;
 
@@ -61,8 +78,7 @@ void Game::drawCourt(){
         {config::PADDLE_WIDTH,config::PADDLE_HEIGHT}
     );
     leftPaddle.setFillColor(sf::Color(56,189,248));
-    leftPaddle.setPosition({config::PADDLE_MARGIN,
-                            (config::WINDOW_HEIGHT-config::PADDLE_HEIGHT)/2.f});
+    leftPaddle.setPosition({config::PADDLE_MARGIN, pong.getLeftPaddleY()});
     window.draw(leftPaddle);
 
     //rectangulo derecho
@@ -73,7 +89,7 @@ void Game::drawCourt(){
     rightPaddle.setPosition(
         {
             config::WINDOW_WIDTH-config::PADDLE_MARGIN-config::PADDLE_WIDTH,
-            (config::WINDOW_HEIGHT-config::PADDLE_HEIGHT)/2.f
+            pong.getRightPaddleY()
         }
     );
     window.draw(rightPaddle);
@@ -83,6 +99,6 @@ void Game::drawCourt(){
     sf::CircleShape ball(config::BALL_RADIUS);
     ball.setFillColor(sf::Color(241,245,249));
     ball.setOrigin({config::BALL_RADIUS,config::BALL_RADIUS});
-    ball.setPosition({centerX,config::WINDOW_HEIGHT/2.f});
+    ball.setPosition(pong.getBallPosition());
     window.draw(ball);
 }

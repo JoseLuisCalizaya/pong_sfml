@@ -10,6 +10,7 @@ find_package(SFML 3 COMPONENTS Graphics Window System REQUIRED)
 add_executable(pong
     src/main.cpp 
     src/Game.cpp 
+    src/Pong.cpp
 )
 
 target_include_directories(pong PRIVATE include)

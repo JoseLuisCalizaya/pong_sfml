@@ -13,4 +13,8 @@ namespace config
     inline constexpr float CENTER_LINE_WIDTH = 4.f;
     inline constexpr float DASH_HEIGHT = 18.f;
     inline constexpr float DASH_GAP = 14.f;
+
+    inline constexpr float BALL_SPEED = 320.f;
+    inline constexpr float PADDLE_SPEED = 420.f;
+    inline constexpr float MAX_DELTA_TIME = 0.05f;
 } // namespace config
