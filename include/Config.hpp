@@ -17,4 +17,11 @@ namespace config
     inline constexpr float BALL_SPEED = 320.f;
     inline constexpr float PADDLE_SPEED = 420.f;
     inline constexpr float MAX_DELTA_TIME = 0.05f;
+
+    inline constexpr float BALL_SPEED_UP = 1.06f;
+    inline constexpr float BALL_MAX_SPEED = 680.f;
+    inline constexpr float BALL_MAX_BOUNCE_ANGLE = 1.0472f;
+    inline constexpr float BALL_SERVE_ANGLE = 0.5236f;
+
+
 } // namespace config

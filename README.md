@@ -4,7 +4,7 @@ Version de escritorio del clasico Pong, escrita en C++17 con SFML 3 como proyect
 
 ## Estado
 
-El proyecto esta en construccion. Esta primera etapa abre una ventana fija de 800x600 con fondo oscuro que se cierra con la X o con la tecla Esc.
+El proyecto esta en construccion. Hasta ahora se dibuja la cancha, las palas se mueven con W/S y con las flechas, y la pelota rebota en los bordes y en las palas, gana velocidad en cada golpe y vuelve al centro despues de cada punto. La ventana es fija de 800x600 y se cierra con la X o con la tecla Esc.
 
 ## Requisitos
 
